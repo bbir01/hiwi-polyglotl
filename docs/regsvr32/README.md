@@ -1,6 +1,7 @@
 # PolygLOtL / regsvr32.exe
 ## proof of concept
-- scriptlet execution: `regsvr32.exe /s /n /u /i:poc.sct scrobj.dll`
+- scriptlet execution: `regsvr32.exe /s /n /i:poc.sct scrobj.dll`
+- dll execution: `regsvr32.exe /s /n /i poc.dll`
 - dll?
 ## trivia
 - https://youtu.be/bsv0fV5eATE?si=zea6bg7_s8xaeRZK&t=127

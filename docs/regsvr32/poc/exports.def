@@ -1,0 +1,6 @@
+LIBRARY poc
+EXPORTS
+    DllInstall
+    DllRegisterServer
+    DllUnregisterServer
+    ProofOfConcept
