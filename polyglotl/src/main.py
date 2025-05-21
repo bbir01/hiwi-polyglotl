@@ -2,6 +2,7 @@ import argparse
 import ast
 import enum
 import json
+import hashlib
 import magic
 import pathlib
 import random
@@ -10,13 +11,20 @@ mime = magic.Magic(mime=True)
 
 class PolyFormat(enum.Enum):
     mshta = "mshta"
+    regsvr32 = "regsvr32"
+    rundll32 = "rundll32"
 
 class PolyTechnique(enum.Enum):
     append = "append"
     prepend = "prepend"
     split = "split"
 
-parser = argparse.ArgumentParser(prog="./polyglotl.sh", description="Generate harmless polyglot files", epilog="use for research purposes only")
+parser = argparse.ArgumentParser(prog="./polyglotl.sh", description="generate harmless executable polyglot files", epilog="""valid combinations:
+    ./polyglotl.sh io/<file> mshta append
+    ./polyglotl.sh io/<file> mshta prepend
+    ./polyglotl.sh io/<file> mshta split
+    ./polyglotl.sh io/<file> regsvr32 prepend
+    ./polyglotl.sh io/<file> rundll32 prepend""", formatter_class=argparse.RawTextHelpFormatter)
 
 parser.add_argument("filename")
 parser.add_argument("format", choices=[e.value for e in PolyFormat])
@@ -42,22 +50,31 @@ print(f"native mime type is {native_mime}")
 
 # prepare polyglot extension
 
-with open(polyformat.value + ".json", "r") as handle:
-    polyglot_fragments = [ast.literal_eval(x) for x in json.load(handle)]
-    handle.close()
+if pathlib.Path(polyformat.value + ".json").exists():
+    with open(polyformat.value + ".json", "r") as handle:
+        print(f"reading polyglot from {polyformat.value + '.json'}")
+        polyglot_fragments = [ast.literal_eval(x) for x in json.load(handle)]
+        handle.close()
+elif pathlib.Path(polyformat.value + ".bin").exists():
+    with open(polyformat.value + ".bin", "rb") as handle:
+        print(f"reading polyglot from {polyformat.value + '.bin'}")
+        polyglot_fragments = [handle.read()]
+        handle.close()
 assert all([type(i) == bytes for i in polyglot_fragments])
+print(f"loaded {len(polyglot_fragments)} polyglot fragment{'s' if len(polyglot_fragments) > 1 else ''}, {sum([len(i) for i in polyglot_fragments])} bytes in total")
 
 # apply polyglot
 
 poly_insertions: list = []
 if polytechnique is PolyTechnique.append:
+    assert (polyformat == PolyFormat.mshta)
     poly_insertions = [(len(native_bytes), b"".join(polyglot_fragments))]
 
 if polytechnique is PolyTechnique.prepend:
     poly_insertions = [(0, b"".join(polyglot_fragments))]
 
 if polytechnique is PolyTechnique.split:
-    assert native_mime == "audio/mpeg" or native_mime == "audio/ogg"
+    assert (polyformat == PolyFormat.mshta) and (native_mime == "audio/mpeg" or native_mime == "audio/ogg")
 
     sync_word = b"\x00"
     if native_mime == "audio/mpeg":
@@ -92,9 +109,12 @@ assert(len(processed_bytes) == len(native_bytes) + processed_offset)
 
 # output
 
-output_path: pathlib.Path = pathlib.Path(native_file).with_suffix(".polyglot")
+sha = hashlib.sha256()
+sha.update(processed_bytes)
+output_path: pathlib.Path = native_file.parent / (native_file.stem + "_polygLotL-" + polyformat.value + "-" + polytechnique.value + "-" + str(sha.hexdigest())[0:8] + native_file.suffix)
 
 with open(output_path, "wb") as handle:
     handle.write(processed_bytes)
+    print(f"{len(processed_bytes)} bytes have been written to {output_path.name}")
     handle.close()
 print("done")
