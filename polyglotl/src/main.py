@@ -11,6 +11,7 @@ mime = magic.Magic(mime=True)
 
 class PolyFormat(enum.Enum):
     mshta = "mshta"
+    conhost = "conhost"
     regsvr32 = "regsvr32"
     rundll32 = "rundll32"
 
@@ -20,6 +21,7 @@ class PolyTechnique(enum.Enum):
     split = "split"
 
 parser = argparse.ArgumentParser(prog="./polyglotl.sh", description="generate harmless executable polyglot files", epilog="""valid combinations:
+    ./polyglotl.sh io/<file> conhost prepend
     ./polyglotl.sh io/<file> mshta append
     ./polyglotl.sh io/<file> mshta prepend
     ./polyglotl.sh io/<file> mshta split
