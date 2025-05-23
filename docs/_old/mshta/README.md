@@ -1,2 +1,0 @@
-# PolygLOtL / mshta.exe
-- 
