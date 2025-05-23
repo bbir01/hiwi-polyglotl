@@ -1,5 +1,12 @@
 # PolygLOtL: polyglot (audio) files using living-off-the-land binary proxy execution techniques
 
+## usage
+- build docker image: `./build.sh`
+- usage: `./polyglotl.sh [-h] filename {mshta} {append,prepend,split}`
+- put input files in `./io/*`
+- prepending/appending works for general file types
+- split mode is only supported for mshta `audio/mpeg` (`*.mp3`) and `audio/ogg` (`*.ogg`) files
+
 ## PoCs
 - complete list of executable living-off-the-land binaries, scripts and libraries: https://lolbas-project.github.io/#/execute
 - payload is delivered as polyglot audio file (e.g. playable mp3 file), a working proof of concept is provided plus implemented generator:
@@ -50,43 +57,58 @@
 | `Verclsid.exe` | will execute COM object from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Verclsid/)] |
 | `Wab.exe` | will execute dll from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wab/)] |
 | `Winget.exe` | will execute yml | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Winget/)] |
-| `Xwizard.exe ` | execute command from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Xwizard/)] 
+| `Xwizard.exe` | execute command from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Xwizard/)] |
+| `Ieadvpack.dll` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieadvpack/)] |
+| `Ieframe.dll` | .url-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieframe/)] |
+| `Setupapi.dll` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Setupapi/)] |
+| `Shdocvw.dll` | .url-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Shdocvw/)] |
+| `Syssetup.dll` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Syssetup/)] |
+
 
 ### to be tested
-- Ftp.exe https://lolbas-project.github.io/lolbas/Binaries/Ftp/
-- Ieexec.exe https://lolbas-project.github.io/lolbas/Binaries/Ieexec/
-- Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
-- Microsoft.Workflow.Compiler.exe https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/
-- Mmc.exe https://lolbas-project.github.io/lolbas/Binaries/Mmc/
-- Msbuild.exe https://lolbas-project.github.io/lolbas/Binaries/Msbuild/
-- Msdt.exe https://lolbas-project.github.io/lolbas/Binaries/Msdt/
-- Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
-- Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
-- Netsh.exe https://lolbas-project.github.io/lolbas/Binaries/Netsh/
-- Odbcconf.exe https://lolbas-project.github.io/lolbas/Binaries/Odbcconf/
-- Pculua.exe https://lolbas-project.github.io/lolbas/Binaries/Pcalua/
-- Pcwrun.exe https://lolbas-project.github.io/lolbas/Binaries/Pcwrun/
-- Presentationhost.exe https://lolbas-project.github.io/lolbas/Binaries/Presentationhost/
-- Rasautou.exe https://lolbas-project.github.io/lolbas/Binaries/Rasautou/
-- Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/
-- Register-cimprovider.exe https://lolbas-project.github.io/lolbas/Binaries/Register-cimprovider/
-- Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/
-- Runexehelper.exe https://lolbas-project.github.io/lolbas/Binaries/Runexehelper/
-- Runscripthelper.exe https://lolbas-project.github.io/lolbas/Binaries/Runscripthelper/
-- Scriptrunner.exe https://lolbas-project.github.io/lolbas/Binaries/Scriptrunner/
-- SettingSyncHost.exe https://lolbas-project.github.io/lolbas/Binaries/SettingSyncHost/
-- ssh.exe https://lolbas-project.github.io/lolbas/Binaries/Ssh/
-- SyncAppvPublishingServer.exe https://lolbas-project.github.io/lolbas/Binaries/Syncappvpublishingserver/
-- Ttdinject.exe https://lolbas-project.github.io/lolbas/Binaries/Ttdinject/
-- Tttracer.exe https://lolbas-project.github.io/lolbas/Binaries/Tttracer/
-- wbemtest.exe https://lolbas-project.github.io/lolbas/Binaries/Wbemtest/
-- Wlrmdr.exe https://lolbas-project.github.io/lolbas/Binaries/Wlrmdr/
-- Wmic.exe https://lolbas-project.github.io/lolbas/Binaries/Wmic/
-- WorkFolders.exe https://lolbas-project.github.io/lolbas/Binaries/WorkFolders/
-- Wuauclt.exe https://lolbas-project.github.io/lolbas/Binaries/Wuauclt/
-- msedge_proxy.exe https://lolbas-project.github.io/lolbas/Binaries/msedge_proxy/
-- msedgewebview2.exe https://lolbas-project.github.io/lolbas/Binaries/msedgewebview2/
-- wt.exe https://lolbas-project.github.io/lolbas/Binaries/wt/
+- binaries:
+    - Ftp.exe https://lolbas-project.github.io/lolbas/Binaries/Ftp/
+    - Ieexec.exe https://lolbas-project.github.io/lolbas/Binaries/Ieexec/
+    - Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
+    - Microsoft.Workflow.Compiler.exe https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/
+    - Mmc.exe https://lolbas-project.github.io/lolbas/Binaries/Mmc/
+    - Msbuild.exe https://lolbas-project.github.io/lolbas/Binaries/Msbuild/
+    - Msdt.exe https://lolbas-project.github.io/lolbas/Binaries/Msdt/
+    - Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
+    - Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
+    - Netsh.exe https://lolbas-project.github.io/lolbas/Binaries/Netsh/
+    - Odbcconf.exe https://lolbas-project.github.io/lolbas/Binaries/Odbcconf/
+    - Pculua.exe https://lolbas-project.github.io/lolbas/Binaries/Pcalua/
+    - Pcwrun.exe https://lolbas-project.github.io/lolbas/Binaries/Pcwrun/
+    - Presentationhost.exe https://lolbas-project.github.io/lolbas/Binaries/Presentationhost/
+    - Rasautou.exe https://lolbas-project.github.io/lolbas/Binaries/Rasautou/
+    - Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/
+    - Register-cimprovider.exe https://lolbas-project.github.io/lolbas/Binaries/Register-cimprovider/
+    - Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/
+    - Runexehelper.exe https://lolbas-project.github.io/lolbas/Binaries/Runexehelper/
+    - Runscripthelper.exe https://lolbas-project.github.io/lolbas/Binaries/Runscripthelper/
+    - Scriptrunner.exe https://lolbas-project.github.io/lolbas/Binaries/Scriptrunner/
+    - SettingSyncHost.exe https://lolbas-project.github.io/lolbas/Binaries/SettingSyncHost/
+    - ssh.exe https://lolbas-project.github.io/lolbas/Binaries/Ssh/
+    - SyncAppvPublishingServer.exe https://lolbas-project.github.io/lolbas/Binaries/Syncappvpublishingserver/
+    - Ttdinject.exe https://lolbas-project.github.io/lolbas/Binaries/Ttdinject/
+    - Tttracer.exe https://lolbas-project.github.io/lolbas/Binaries/Tttracer/
+    - wbemtest.exe https://lolbas-project.github.io/lolbas/Binaries/Wbemtest/
+    - Wlrmdr.exe https://lolbas-project.github.io/lolbas/Binaries/Wlrmdr/
+    - Wmic.exe https://lolbas-project.github.io/lolbas/Binaries/Wmic/
+    - WorkFolders.exe https://lolbas-project.github.io/lolbas/Binaries/WorkFolders/
+    - Wuauclt.exe https://lolbas-project.github.io/lolbas/Binaries/Wuauclt/
+    - msedge_proxy.exe https://lolbas-project.github.io/lolbas/Binaries/msedge_proxy/
+    - msedgewebview2.exe https://lolbas-project.github.io/lolbas/Binaries/msedgewebview2/
+    - wt.exe https://lolbas-project.github.io/lolbas/Binaries/wt/
+- libraries:
+    - Advpack.dll https://lolbas-project.github.io/lolbas/Libraries/Advpack/
+    - Desk.cpl https://lolbas-project.github.io/lolbas/Libraries/Desk/
+    - Mshtml.dll https://lolbas-project.github.io/lolbas/Libraries/Mshtml/
+    - Pcwutl.dll https://lolbas-project.github.io/lolbas/Libraries/Pcwutl/
+    - Shell32.dll https://lolbas-project.github.io/lolbas/Libraries/Shell32/
+    - Url.dll https://lolbas-project.github.io/lolbas/Libraries/Url/
+    - Zipfldr.dll https://lolbas-project.github.io/lolbas/Libraries/Zipfldr/
 
 ## YARA rules
 

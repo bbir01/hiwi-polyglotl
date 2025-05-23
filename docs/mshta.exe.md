@@ -1,4 +1,5 @@
 # PolygLOtL / Living-off-the-Land Executions / mshta.exe
+- `rundll32.exe Mshtml.dll,PrintHTML C:\Windows\Temp\file.hta`
 - html application code:
     ```html
     <html>

@@ -10,7 +10,7 @@
 <UL>
 	<LI> <OBJECT type="text/sitemap">
 		<param name="Name" value="Test">
-		<param name="Local" value="test2.htm">
+		<param name="Local" value="poc.htm">
 		</OBJECT>
 </UL>
 </BODY></HTML>

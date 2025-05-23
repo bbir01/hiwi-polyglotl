@@ -1,8 +1,8 @@
 [OPTIONS]
 Compatibility=1.1 or later
-Compiled file=test2.chm
-Contents file=c:\Users\bern_\Desktop\hh\test2.hhc
-Default topic=test2.htm
+Compiled file=poc.chm
+Contents file=c:\Users\bern_\Desktop\hh\poc.hhc
+Default topic=poc.htm
 Display compile progress=No
 Language=0x407 Deutsch (Deutschland)
 
