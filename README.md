@@ -23,72 +23,81 @@
 | `Regsvr32.exe /s /n /i <file>.[mp3/ogg]` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] regsvr32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Regsvr32/)] [[view details](./docs/regsvr32.exe.md)] |
 | `Rundll32.exe <file>.[mp3/ogg],DllInstall` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] rundll32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Rundll32/)] [[view details](./docs/rundll32.exe.md)] |
 
-### considered but found not applicable
+### not applicable
+- not considered because:
+    - N_A_WIN11: application is not available on Windows 11 anymore
+    - N_A_WINSVR: application is only available on Windows Server
+- practical problems when using polyglot files for LOL executions:
+    - N_A_INF_SCROBJ_DLL: a `.inf`-file is used to launch a scriptlet `.sct`-file using `scrobj.dll` (multi file setup required)
+    - N_A_PLAY_AUDIO: execution will start playback of the polyglot `.mp3`-file instead of executing the datastream
+
 | executable | not possible using audio files | reference |
 | --- | --- | --- |
 | `AddinUtil.exe` | specific filename required | [[view details](https://lolbas-project.github.io/lolbas/Binaries/Addinutil/)] |
 | `At.exe` | task scheduler | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/At/)] |
 | `Atbroker.exe` | execution via registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Atbroker/)] |
 | `Bitsadmin.exe` | job configuration required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/)] |
-| `CertOC.exe ` | Windows Server only | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Certoc/)] |
-| `Cmstp.exe ` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Cmstp/)] |
+| `CertOC.exe ` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Certoc/)] |
+| `Cmstp.exe ` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Cmstp/)] |
 | `CustomShellHost.exe` | only execution of `explorer.exe` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/CustomShellHost/)] |
 | `Diantz.exe` | .ddf-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Diantz/)] |
-| `Diskshadow.exe` | Windows Server only | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Diskshadow/)] |
-| `Dnscmd.exe` | Windows Server only | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Dnscmd/)] |
-| `Explorer.exe` | will play audio files, no execution | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Explorer/)] |
+| `Diskshadow.exe` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Diskshadow/)] |
+| `Dnscmd.exe` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Dnscmd/)] |
+| `Explorer.exe` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Explorer/)] |
 | `Extexport.exe` | will execute dll file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Extexport/)] |
 | `Fsutil.exe` | will execute exe file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Fsutil/)] |
+| `Ftp.exe` | .txt-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)] |
 | `Gpscript.exe` | group policy script execution | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Gpscript/)] |
 | `Hh.exe` | will execute chm files, audio files will be downloaded | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Hh/)] [[T1218.001](https://attack.mitre.org/techniques/T1218/001/)] |
 | `Ie4uinit.exe` | will execute inf file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ie4uinit/)] |
 | `iediagcmd.exe` | will execute exe file with specific name/location | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Iediagcmd/)] |
-| `Infdefaultinstall.exe` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Infdefaultinstall/)] |
+| `Ieexec.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ieexec/)] |
+| `Infdefaultinstall.exe` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Infdefaultinstall/)] |
 | `Makecab.exe` | .ddf-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Makecab/)] |
+| `Microsoft.Workflow.Compiler.exe` | compilation of unicode not possible | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/)] |
 | `Msconfig.exe` | will execute xml file with specific name/location | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msconfig/)] |
+| `Msbuild.exe` | will build and execute .NET project | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msbuild/)] |
+| `Msdt.exe` | multiple files involved | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msdt/)] |
+| `Mmc.exe` | not applicable | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Mmc/)] |
 | `OfflineScannerShell.exe` | will execute dll file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/OfflineScannerShell/)] |
+| `Pculua.exe` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Pcalua/)] |
+| `Pcwrun.exe` | does not work with mp3 extension | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Pcwrun/)] |
 | `Pnputil.exe` | will execute inf file | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Pnputil/)] |
+| `Presentationhost.exe ` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Presentationhost/)] |
 | `Provlaunch.exe` | execute command from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Provlaunch/)] |
+| `Rasautou.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Rasautou/)] |
+| `Register-cimprovider.exe` | mp3 file not applicable as wmi provider | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Register-cimprovider/)] |
+| `Runexehelper.exe` | not reproducable | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Runexehelper/)] |
 | `Runonce.exe` | execute command from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Runonce/)] |
+| `Runscripthelper.exe` | executes powershell | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Runscripthelper/)] |
 | `Schtasks.exe` | task scheduler | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Schtasks/)] |
+| `Scriptrunner.exe` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Scriptrunner/)] |
 | `Setres.exe` | will execute exe file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Setres/)] |
+| `SettingSyncHost.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/SettingSyncHost/)] |
 | `Stordiag.exe` | will execute exe file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Stordiag/)] |
 | `Unregmp2.exe` | will execute exe file with specific name | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Unregmp2/)] |
 | `Verclsid.exe` | will execute COM object from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Verclsid/)] |
 | `Wab.exe` | will execute dll from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wab/)] |
 | `Winget.exe` | will execute yml | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Winget/)] |
 | `Xwizard.exe` | execute command from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Xwizard/)] |
-| `Ieadvpack.dll` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieadvpack/)] |
+| `Ieadvpack.dll` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieadvpack/)] |
 | `Ieframe.dll` | .url-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieframe/)] |
-| `Setupapi.dll` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Setupapi/)] |
+| `Setupapi.dll` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Setupapi/)] |
 | `Shdocvw.dll` | .url-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Shdocvw/)] |
-| `Syssetup.dll` | .inf-file required to execute .sct-file (scriptlet using `scrobj.dll`) | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Syssetup/)] |
+| `Syssetup.dll` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Syssetup/)] |
 
+
+### to be tested 2
+- Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
+- Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
+- Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
+- | `Netsh.exe` | admin privileges required | [[open lolbas db](https://lolbas-project.github.io/lolbas/BinariesNetsh/)] |
+- | `Odbcconf.exe` | error message "encodedCommand" required | [[open lolbas db](https://lolbas-project.githubio/lolbas/Binaries/Odbcconf/)] |
+- Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/ Funktionen COM-export
+- Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/ DLL muss vmtl signiert sein ("starker Name")
 
 ### to be tested
 - binaries:
-    - Ftp.exe https://lolbas-project.github.io/lolbas/Binaries/Ftp/
-    - Ieexec.exe https://lolbas-project.github.io/lolbas/Binaries/Ieexec/
-    - Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
-    - Microsoft.Workflow.Compiler.exe https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/
-    - Mmc.exe https://lolbas-project.github.io/lolbas/Binaries/Mmc/
-    - Msbuild.exe https://lolbas-project.github.io/lolbas/Binaries/Msbuild/
-    - Msdt.exe https://lolbas-project.github.io/lolbas/Binaries/Msdt/
-    - Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
-    - Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
-    - Netsh.exe https://lolbas-project.github.io/lolbas/Binaries/Netsh/
-    - Odbcconf.exe https://lolbas-project.github.io/lolbas/Binaries/Odbcconf/
-    - Pculua.exe https://lolbas-project.github.io/lolbas/Binaries/Pcalua/
-    - Pcwrun.exe https://lolbas-project.github.io/lolbas/Binaries/Pcwrun/
-    - Presentationhost.exe https://lolbas-project.github.io/lolbas/Binaries/Presentationhost/
-    - Rasautou.exe https://lolbas-project.github.io/lolbas/Binaries/Rasautou/
-    - Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/
-    - Register-cimprovider.exe https://lolbas-project.github.io/lolbas/Binaries/Register-cimprovider/
-    - Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/
-    - Runexehelper.exe https://lolbas-project.github.io/lolbas/Binaries/Runexehelper/
-    - Runscripthelper.exe https://lolbas-project.github.io/lolbas/Binaries/Runscripthelper/
-    - Scriptrunner.exe https://lolbas-project.github.io/lolbas/Binaries/Scriptrunner/
-    - SettingSyncHost.exe https://lolbas-project.github.io/lolbas/Binaries/SettingSyncHost/
     - ssh.exe https://lolbas-project.github.io/lolbas/Binaries/Ssh/
     - SyncAppvPublishingServer.exe https://lolbas-project.github.io/lolbas/Binaries/Syncappvpublishingserver/
     - Ttdinject.exe https://lolbas-project.github.io/lolbas/Binaries/Ttdinject/
