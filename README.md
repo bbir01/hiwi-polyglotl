@@ -22,6 +22,9 @@
 | `Mshta.exe <file>.[mp3/ogg]` | [[IoHTA](./docs/polyglots/iohta.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] mshta [prepend/append/split]` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Mshta/)] [[view details](./docs/mshta.exe.md)] [[T1218.005](https://attack.mitre.org/techniques/T1218/005/)] |
 | `Regsvr32.exe /s /n /i <file>.[mp3/ogg]` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] regsvr32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Regsvr32/)] [[view details](./docs/regsvr32.exe.md)] |
 | `Rundll32.exe <file>.[mp3/ogg],DllInstall` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] rundll32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Rundll32/)] [[view details](./docs/rundll32.exe.md)] |
+| `Wmic.exe process call create "<file>.[mp3/ogg]"` | [[PoE](./docs/polyglots/poe.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] wmic prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wmic/)] [[view details](./docs/wmic.exe.md)] |
+| `Wt.exe <file>.[mp3/ogg]` | [[PoE](./docs/polyglots/poe.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] wt prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/wt/)] [[view details](./docs/wt.exe.md)] |
+| `rundll32.exe shell32.dll,Control_RunDLL <file>.[mp3/ogg]` | [[PoE](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] shell32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Shell32/)] [[view details](./docs/shell32.dll.md)] |
 
 ### not applicable
 - not considered because:
@@ -29,6 +32,7 @@
     - N_A_WINSVR: application is only available on Windows Server
 - practical problems when using polyglot files for LOL executions:
     - N_A_ADMIN: administrator privileges required
+    - N_A_GUI_INTERACTION: (too many) GUI interaction required
     - N_A_INF_SCROBJ_DLL: a `.inf`-file is used to launch a scriptlet `.sct`-file using `scrobj.dll` (multi file setup required)
     - N_A_MULTIPLE_STEPS: execution requires multiple/too many steps
     - N_A_PLAY_AUDIO: execution will start playback of the polyglot `.mp3`-file instead of executing the datastream
@@ -87,41 +91,35 @@
 | `Unregmp2.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Unregmp2/)] |
 | `Verclsid.exe` | [N_A_REGISTRY] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Verclsid/)] |
 | `Wab.exe` | will execute dll from registry | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wab/)] |
+| `Wbemtest.exe` | [N_A_GUI_INTERACTION] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wbemtest/)] |
 | `Winget.exe` | will execute yml | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Winget/)] |
+| `Wlrmdr.exe` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wlrmdr/)] |
+| `WorkFolders.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/WorkFolders/)] |
+| `Wuauclt.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Wuauclt/)] |
 | `Xwizard.exe` | [N_A_REGISTRY] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Xwizard/)] |
+| `Desk.cpl` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Desk/)] |
 | `Ieadvpack.dll` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieadvpack/)] |
 | `Ieframe.dll` | .url-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Ieframe/)] |
+| `Pcwutl.dll` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Pcwutl/)] |
 | `Setupapi.dll` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Setupapi/)] |
 | `Shdocvw.dll` | .url-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Shdocvw/)] |
 | `Syssetup.dll` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Syssetup/)] |
-
-
-### to be tested 2
-- Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
-- Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
-- Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
-- | `Odbcconf.exe` | error message "encodedCommand" required | [[open lolbas db](https://lolbas-project.githubio/lolbas/Binaries/Odbcconf/)] |
-- Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/ Funktionen COM-export
-- Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/ DLL muss vmtl signiert sein ("starker Name")
+| `Url.dll` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Url/)] |
+| `Zipfldr.dll` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Zipfldr/)] |
 
 ### to be tested
 - binaries:
-    - wbemtest.exe https://lolbas-project.github.io/lolbas/Binaries/Wbemtest/
-    - Wlrmdr.exe https://lolbas-project.github.io/lolbas/Binaries/Wlrmdr/
-    - Wmic.exe https://lolbas-project.github.io/lolbas/Binaries/Wmic/
-    - WorkFolders.exe https://lolbas-project.github.io/lolbas/Binaries/WorkFolders/
-    - Wuauclt.exe https://lolbas-project.github.io/lolbas/Binaries/Wuauclt/
-    - msedge_proxy.exe https://lolbas-project.github.io/lolbas/Binaries/msedge_proxy/
-    - msedgewebview2.exe https://lolbas-project.github.io/lolbas/Binaries/msedgewebview2/
-    - wt.exe https://lolbas-project.github.io/lolbas/Binaries/wt/
+    - Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
+    - Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
+    - Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
+    - | `Odbcconf.exe` | error message "encodedCommand" required | [[open lolbas db](https://lolbas-project.githubio/lolbas/Binaries/Odbcconf/)] |
+    - Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/ Funktionen COM-export
+    - Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/ DLL muss vmtl signiert sein ("starker Name")
+    - msedgewebview2.exe https://lolbas-project.github.io/lolbas/Binaries/msedgewebview2/ C:\Program Files (x86)\Microsoft\Edge\Application\136.0.3240.92\msedgewebview2.exe msedgewebview2.exe --utility-cmd-prefix="cmd /c c:\windows\system32\calc.exe" >msedgewebview2.exe  --no-sandbox --browser-subprocess-path="C:\Users\bern_\Desktop\calc.exe"
+    - msedge_proxy.exe https://lolbas-project.github.io/lolbas/Binaries/msedge_proxy/ multiple windows will open and close
 - libraries:
-    - Advpack.dll https://lolbas-project.github.io/lolbas/Libraries/Advpack/
-    - Desk.cpl https://lolbas-project.github.io/lolbas/Libraries/Desk/
-    - Mshtml.dll https://lolbas-project.github.io/lolbas/Libraries/Mshtml/
-    - Pcwutl.dll https://lolbas-project.github.io/lolbas/Libraries/Pcwutl/
-    - Shell32.dll https://lolbas-project.github.io/lolbas/Libraries/Shell32/
-    - Url.dll https://lolbas-project.github.io/lolbas/Libraries/Url/
-    - Zipfldr.dll https://lolbas-project.github.io/lolbas/Libraries/Zipfldr/
+    - TODO Advpack.dll https://lolbas-project.github.io/lolbas/Libraries/Advpack/ DLL: RegisterOCX function
+    - TODO Mshtml.dll https://lolbas-project.github.io/lolbas/Libraries/Mshtml/
 
 ## YARA rules
 
