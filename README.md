@@ -30,6 +30,7 @@
 - practical problems when using polyglot files for LOL executions:
     - N_A_ADMIN: administrator privileges required
     - N_A_INF_SCROBJ_DLL: a `.inf`-file is used to launch a scriptlet `.sct`-file using `scrobj.dll` (multi file setup required)
+    - N_A_MULTIPLE_STEPS: execution requires multiple/too many steps
     - N_A_PLAY_AUDIO: execution will start playback of the polyglot `.mp3`-file instead of executing the datastream
     - N_A_REGISTRY: execution requires a specific registry key setup
     - N_A_SPECIFIC_PATH: execution requires a specific file to be placed in a specific location and/or with a specific name
@@ -37,31 +38,31 @@
 | executable | not possible using audio files | reference |
 | --- | --- | --- |
 | `AddinUtil.exe` | [N_A_SPECIFIC_PATH] | [[view details](https://lolbas-project.github.io/lolbas/Binaries/Addinutil/)] |
-| `At.exe` | task scheduler | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/At/)] |
+| `At.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/At/)] |
 | `Atbroker.exe` | [N_A_REGISTRY] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Atbroker/)] |
-| `Bitsadmin.exe` | job configuration required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/)] |
+| `Bitsadmin.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/)] |
 | `CertOC.exe ` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Certoc/)] |
 | `Cmstp.exe ` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Cmstp/)] |
-| `CustomShellHost.exe` | only execution of `explorer.exe` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/CustomShellHost/)] |
-| `Diantz.exe` | .ddf-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Diantz/)] |
+| `CustomShellHost.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/CustomShellHost/)] |
+| `Diantz.exe` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Diantz/)] |
 | `Diskshadow.exe` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Diskshadow/)] |
 | `Dnscmd.exe` | [N_A_WINSVR] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Dnscmd/)] |
 | `Explorer.exe` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Explorer/)] |
 | `Extexport.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Extexport/)] |
 | `Fsutil.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Fsutil/)] |
-| `Ftp.exe` | .txt-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)] |
-| `Gpscript.exe` | group policy script execution | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Gpscript/)] |
-| `Hh.exe` | will execute chm files, audio files will be downloaded | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Hh/)] [[T1218.001](https://attack.mitre.org/techniques/T1218/001/)] |
+| `Ftp.exe` | [N_A_MULTIPLE_STEPS] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)] |
+| `Gpscript.exe` | [N_A_REGISTRY] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Gpscript/)] |
+| `Hh.exe` | [[view details](./docs/XXX_hh.exe.md)] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Hh/)] [[T1218.001](https://attack.mitre.org/techniques/T1218/001/)] |
 | `Ie4uinit.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ie4uinit/)] |
 | `iediagcmd.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Iediagcmd/)] |
 | `Ieexec.exe` | [N_A_WIN11] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Ieexec/)] |
 | `Infdefaultinstall.exe` | [N_A_INF_SCROBJ_DLL] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Infdefaultinstall/)] |
 | `Makecab.exe` | .ddf-file required | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Makecab/)] |
-| `Microsoft.Workflow.Compiler.exe` | compilation of unicode not possible | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/)] |
+| `Microsoft.Workflow.Compiler.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/)] |
 | `Msconfig.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msconfig/)] |
-| `Msbuild.exe` | will build and execute .NET project | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msbuild/)] |
-| `Msdt.exe` | multiple files involved | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msdt/)] |
-| `Mmc.exe` | not applicable | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Mmc/)] |
+| `Msbuild.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msbuild/)] |
+| `Msdt.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msdt/)] |
+| `Mmc.exe` | [N_A_REGISTRY] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Mmc/)] |
 | `Netsh.exe` | [N_A_ADMIN] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Netsh/)] |
 | `OfflineScannerShell.exe` | [N_A_SPECIFIC_PATH] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/OfflineScannerShell/)] |
 | `Pculua.exe` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Pcalua/)] |
