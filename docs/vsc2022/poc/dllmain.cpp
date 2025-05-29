@@ -9,9 +9,16 @@ void exec_calc() {
     ShellExecuteA(NULL, "open", "calc.exe", NULL, NULL, SW_SHOWNORMAL);
 }
 
-// DLL-Einstiegspunkt (optional)
+// DLL-Einstiegspunkt
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved) {
     if (ul_reason_for_call == DLL_PROCESS_ATTACH)
+        exec_calc();
+    return TRUE;
+}
+
+// DLL-Einstiegspunkt für DLL-Injections (optional)
+BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD  fdwReason, LPVOID lpReserved) {
+    if (fdwReason == DLL_PROCESS_ATTACH)
         exec_calc();
     return TRUE;
 }
@@ -24,13 +31,13 @@ STDAPI DllInstall(BOOL bInstall, LPCWSTR cmdLine) {
 
 // Wird von regsvr32.exe aufgerufen
 STDAPI DllRegisterServer(void) {
-    msg_box();
+    exec_calc();
     return S_OK;
 }
 
 // Wird von regsvr32.exe /u aufgerufen
 STDAPI DllUnregisterServer(void) {
-    msg_box();
+    exec_calc();
     return S_OK;
 }
 

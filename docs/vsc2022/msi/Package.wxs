@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="MP3Calculator" Manufacturer="Example Company"
+           Version="1.0.0.0" UpgradeCode="4d1fae61-6a25-48d2-893b-bc37803044a1">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="MP3Calculator">
+        <Component Id="CalculatorComponent">
+          <File Id="CalcExe" Source="$(env.SystemRoot)\system32\calc.exe" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="MP3Calculator">
+      <ComponentRef Id="CalculatorComponent" />
+    </Feature>
+
+    <CustomAction Id="LaunchCalculator" ExeCommand="calc.exe" FileRef="CalcExe" Execute="immediate" Return="asyncNoWait" />
+
+    <InstallExecuteSequence>
+      <Custom Action="LaunchCalculator" After="InstallFinalize"></Custom>
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

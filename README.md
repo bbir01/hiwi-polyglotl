@@ -19,6 +19,10 @@
 | `control.exe <file>.[mp3/ogg]` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] control prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Control/)] [[view details](./docs/control.exe.md)] |
 | `forfiles.exe /p C:\Windows\System32 /m notepad.exe /c "conhost.exe <file>.[mp3/ogg]"` | [[PoE](./docs/polyglots/poe.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] forfiles prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Forfiles/)] [[view details](./docs/forfiles.exe.md)] |
 | `InstallUtil.exe /U <file>.[mp3/ogg]` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] installutil prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Installutil/)] [[view details](./docs/installutil.exe.md)] |
+| `Mavinject.exe <PID> /INJECTRUNNING /U <file>.[mp3/ogg]` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] mavinject prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Mavinject/)] [[view details](./docs/mavinject.exe.md)] |
+| `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge[_proxy].exe" --disable-gpu-sandbox --gpu-launcher="<file>.[mp3/ogg]"` | [[PoE](./docs/polyglots/poe.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] msedge prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/msedge_proxy/)] [[view details](./docs/msedge.exe.md)] |
+| `"C:\Program Files (x86)\Microsoft\Edge\Application\136.0.3240.92\msedge.exe" --disable-gpu-sandbox --gpu-launcher="<file>.[mp3/ogg]"` | [[PoE](./docs/polyglots/poe.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] msedge prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Msedge/)] [[view details](./docs/msedge.exe.md)] |
+| `"C:\Program Files (x86)\Microsoft\Edge\Application\136.0.3240.92\msedgewebview2.exe" --no-sandbox --browser-subprocess-path="<file>.[mp3/ogg]"` | [[PoE](./docs/polyglots/poe.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] msedge prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/msedgewebview2/)] [[view details](./docs/msedge.exe.md)] |
 | `Mshta.exe <file>.[mp3/ogg]` | [[IoHTA](./docs/polyglots/iohta.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] mshta [prepend/append/split]` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Mshta/)] [[view details](./docs/mshta.exe.md)] [[T1218.005](https://attack.mitre.org/techniques/T1218/005/)] |
 | `Regsvr32.exe /s /n /i <file>.[mp3/ogg]` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] regsvr32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Regsvr32/)] [[view details](./docs/regsvr32.exe.md)] |
 | `Rundll32.exe <file>.[mp3/ogg],DllInstall` | [[PoD](./docs/polyglots/pod.md)] | [[example](./io/)] | `./polyglotl.sh <file>.[mp3/ogg] rundll32 prepend` | [[open lolbas db](https://lolbas-project.github.io/lolbas/Binaries/Rundll32/)] [[view details](./docs/rundll32.exe.md)] |
@@ -108,18 +112,13 @@
 | `Zipfldr.dll` | [N_A_PLAY_AUDIO] | [[open lolbas db](https://lolbas-project.github.io/lolbas/Libraries/Zipfldr/)] |
 
 ### to be tested
-- binaries:
-    - Mavinject.exe https://lolbas-project.github.io/lolbas/Binaries/Mavinject/
-    - Msedge.exe https://lolbas-project.github.io/lolbas/Binaries/Msedge/
-    - Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
-    - | `Odbcconf.exe` | error message "encodedCommand" required | [[open lolbas db](https://lolbas-project.githubio/lolbas/Binaries/Odbcconf/)] |
-    - Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/ Funktionen COM-export
+- Wurm drin:
+    - Regasm.exe https://lolbas-project.github.io/lolbas/Binaries/Regasm/ .NET-DLL Funktionen COM-export
     - Regsvcs.exe https://lolbas-project.github.io/lolbas/Binaries/Regsvcs/ DLL muss vmtl signiert sein ("starker Name")
-    - msedgewebview2.exe https://lolbas-project.github.io/lolbas/Binaries/msedgewebview2/ C:\Program Files (x86)\Microsoft\Edge\Application\136.0.3240.92\msedgewebview2.exe msedgewebview2.exe --utility-cmd-prefix="cmd /c c:\windows\system32\calc.exe" >msedgewebview2.exe  --no-sandbox --browser-subprocess-path="C:\Users\bern_\Desktop\calc.exe"
-    - msedge_proxy.exe https://lolbas-project.github.io/lolbas/Binaries/msedge_proxy/ multiple windows will open and close
-- libraries:
-    - TODO Advpack.dll https://lolbas-project.github.io/lolbas/Libraries/Advpack/ DLL: RegisterOCX function
+    - TODO Advpack.dll https://lolbas-project.github.io/lolbas/Libraries/Advpack/ cpp DLL: RegisterOCX function
     - TODO Mshtml.dll https://lolbas-project.github.io/lolbas/Libraries/Mshtml/
+    - Msiexec.exe https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
+    - | `Odbcconf.exe` |  | [[open lolbas db](https://lolbas-project.githubio/lolbas/Binaries/Odbcconf/)] |
 
 ## YARA rules
 
