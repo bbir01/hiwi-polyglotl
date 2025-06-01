@@ -1,0 +1,102 @@
+[
+    {
+        "id": "advpack.dll",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "bash.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "cmd.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "conhost.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "control.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "forfiles.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "installutil.exe",
+        "mods": ["prep"],
+        "data": "dll_dotnet.bin"
+    },
+    {
+        "id": "mavinject.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "msedge.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "msedge_proxy.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "msedgewebview2.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    },
+    {
+        "id": "mshta.exe",
+        "mods": ["prep", "appd", "splt"],
+        "data": "hta.json"
+    },
+    {
+        "id": "msiexec.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "odbcconf.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "regasm.exe",
+        "mods": ["prep"],
+        "data": "dll_dotnet.bin"
+    },
+    {
+        "id": "regsvcs.exe",
+        "mods": ["prep"],
+        "data": "dll_dotnet.bin"
+    },
+    {
+        "id": "regsvr32.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "rundll32.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "shell32.dll",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
+        "id": "wt.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
+    }
+]

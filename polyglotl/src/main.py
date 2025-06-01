@@ -7,36 +7,61 @@ import magic
 import pathlib
 import random
 
-mime = magic.Magic(mime=True)
-
-class PolyFormat(enum.Enum):
-    mshta = "mshta"
+# enum class for supported lotl binary applications/libraries
+class PolyLOtL(enum.Enum):
+    advpack = "advpack"
+    bash = "bash"
+    cmd = "cmd"
     conhost = "conhost"
+    control = "control"
+    forfiles = "forfiles"
+    installutil = "installutil"
+    mavinject = "mavinject"
+    msedge = "msedge"
+    msedge_proxy = "msedge_proxy"
+    msedgewebview2 = "msedgewebview2"
+    mshta = "mshta"
+    msiexec = "msiexec"
+    odbcconf = "odbcconf"
+    regasm = "regasm"
+    regsvcs = "regsvcs"
     regsvr32 = "regsvr32"
     rundll32 = "rundll32"
+    shell32 = "shell32"
+    wt = "wt"
 
-class PolyTechnique(enum.Enum):
-    append = "append"
-    prepend = "prepend"
-    split = "split"
+# enum class for general polyglot modes: prepending, appending, splitting
+class PolyMod(enum.Enum):
+    prep = "prep"
+    appd = "appd"
+    splt = "splt"
 
-parser = argparse.ArgumentParser(prog="./polyglotl.sh", description="generate harmless executable polyglot files", epilog="""valid combinations:
-    ./polyglotl.sh io/<file> conhost prepend
-    ./polyglotl.sh io/<file> mshta append
-    ./polyglotl.sh io/<file> mshta prepend
-    ./polyglotl.sh io/<file> mshta split
-    ./polyglotl.sh io/<file> regsvr32 prepend
-    ./polyglotl.sh io/<file> rundll32 prepend""", formatter_class=argparse.RawTextHelpFormatter)
+# initialize magic library
+mime = magic.Magic(mime=True)
 
-parser.add_argument("filename")
-parser.add_argument("format", choices=[e.value for e in PolyFormat])
-parser.add_argument("technique", choices=[e.value for e in PolyTechnique])
+# load mapping of lotl execution to payload format
+path_mapping: pathlib.Path = pathlib.Path("mappings.json").resolve()
+assert path_mapping.exists()
+
+with open(path_mapping, "r") as handle:
+    mappings = json.load(handle)
+    handle.close()
+assert len(mappings) == len(PolyLOtL)
+
+def help_text():
+    return "\n\t" + "\n\t".join([f"./polyglotl.sh io/<file> {i['id'].split('.')[0]} {'' if len(i['mods']) == 1 and i['mods'][0] == 'prep' else '{' + ', '.join(i['mods']) + '}'}" for i in mappings])
+
+parser = argparse.ArgumentParser(prog="./polyglotl.sh", description="generate harmless executable polyglot (audio) files", epilog=f"valid combinations: {help_text()}", formatter_class=argparse.RawTextHelpFormatter)
+
+parser.add_argument("file")
+parser.add_argument("lotl", choices=[e.value for e in PolyLOtL])
+parser.add_argument("mod", choices=[e.value for e in PolyMod], default=[e.value for e in PolyMod][0], nargs="?")
 
 args = parser.parse_args()
 
-native_file: pathlib.Path = pathlib.Path(args.filename).resolve()
-polyformat: PolyFormat = PolyFormat[args.format]
-polytechnique: PolyTechnique = PolyTechnique[args.technique]
+native_file: pathlib.Path = pathlib.Path(args.file).resolve()
+polylotl: PolyLOtL = PolyLOtL[args.lotl]
+polymod: PolyMod = PolyMod[args.mod]
 
 # prepare native file
 
@@ -52,31 +77,44 @@ print(f"native mime type is {native_mime}")
 
 # prepare polyglot extension
 
-if pathlib.Path(polyformat.value + ".json").exists():
-    with open(polyformat.value + ".json", "r") as handle:
-        print(f"reading polyglot from {polyformat.value + '.json'}")
-        polyglot_fragments = [ast.literal_eval(x) for x in json.load(handle)]
-        handle.close()
-elif pathlib.Path(polyformat.value + ".bin").exists():
-    with open(polyformat.value + ".bin", "rb") as handle:
-        print(f"reading polyglot from {polyformat.value + '.bin'}")
+def load_mapping_entry(polylotl: PolyLOtL) -> dict | None:
+    for e in mappings:
+        target = e["id"].split(".")[0]
+        if target.lower() == polylotl.value.lower():
+            return e
+    return None
+
+polyglot_target = load_mapping_entry(polylotl)
+assert polyglot_target is not None
+assert polymod.value in polyglot_target["mods"]
+
+polyglot_data_obj: pathlib.Path = pathlib.Path(f"data/{polyglot_target['data']}").resolve()
+assert polyglot_data_obj.exists()
+
+polyglot_fragments = []
+if polyglot_data_obj.suffix == ".bin":
+    with open(polyglot_data_obj, "rb") as handle:
+        print(f"reading polyglot from {polyglot_data_obj.name}")
         polyglot_fragments = [handle.read()]
         handle.close()
-assert all([type(i) == bytes for i in polyglot_fragments])
+if polyglot_data_obj.suffix == ".json":
+    with open(polyglot_data_obj, "r") as handle:
+        print(f"reading polyglot from {polyglot_data_obj.name}")
+        polyglot_fragments = [ast.literal_eval(x) for x in json.load(handle)]
+        handle.close()
+
+assert len(polyglot_fragments) > 0 and all([type(i) == bytes for i in polyglot_fragments])
 print(f"loaded {len(polyglot_fragments)} polyglot fragment{'s' if len(polyglot_fragments) > 1 else ''}, {sum([len(i) for i in polyglot_fragments])} bytes in total")
 
 # apply polyglot
 
 poly_insertions: list = []
-if polytechnique is PolyTechnique.append:
-    assert (polyformat == PolyFormat.mshta)
-    poly_insertions = [(len(native_bytes), b"".join(polyglot_fragments))]
-
-if polytechnique is PolyTechnique.prepend:
+if polymod is PolyMod.prep:
     poly_insertions = [(0, b"".join(polyglot_fragments))]
-
-if polytechnique is PolyTechnique.split:
-    assert (polyformat == PolyFormat.mshta) and (native_mime == "audio/mpeg" or native_mime == "audio/ogg")
+if polymod is PolyMod.appd:
+    poly_insertions = [(len(native_bytes), b"".join(polyglot_fragments))]
+if polymod is PolyMod.splt:
+    assert native_mime == "audio/mpeg" or native_mime == "audio/ogg"
 
     sync_word = b"\x00"
     if native_mime == "audio/mpeg":
@@ -113,7 +151,7 @@ assert(len(processed_bytes) == len(native_bytes) + processed_offset)
 
 sha = hashlib.sha256()
 sha.update(processed_bytes)
-output_path: pathlib.Path = native_file.parent / (native_file.stem + "_polygLotL-" + polyformat.value + "-" + polytechnique.value + "-" + str(sha.hexdigest())[0:8] + native_file.suffix)
+output_path: pathlib.Path = native_file.parent / f"{native_file.stem}_polygLOtL-{polylotl.value}-{polymod.value}-{str(sha.hexdigest())[0:8]}{native_file.suffix}"
 
 with open(output_path, "wb") as handle:
     handle.write(processed_bytes)

@@ -1,7 +1,0 @@
-LIBRARY poc
-EXPORTS
-    DllMain
-    DllInstall
-    DllRegisterServer
-    DllUnregisterServer
-    CPlApplet
