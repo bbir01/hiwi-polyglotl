@@ -75,6 +75,11 @@
         "data": "dll_dotnet.bin"
     },
     {
+        "id": "registercimprovider.exe",
+        "mods": ["prep"],
+        "data": "dll_cpp.bin"
+    },
+    {
         "id": "regsvcs.exe",
         "mods": ["prep"],
         "data": "dll_dotnet.bin"
@@ -88,6 +93,11 @@
         "id": "rundll32.exe",
         "mods": ["prep"],
         "data": "dll_cpp.bin"
+    },
+    {
+        "id": "schtasks.exe",
+        "mods": ["prep"],
+        "data": "exe.bin"
     },
     {
         "id": "shell32.dll",

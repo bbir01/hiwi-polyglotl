@@ -1,4 +1,4 @@
-# PolygLOtL / Mode / DLL (CPP)
+# PolygLOtL / DLL (CPP)
 - prepending of Dynamic Link Library (DLL) written in C++
 - `advpack.dll` &rarr; `DllRegisterServer`
 - `control.exe` &rarr; `CPlApplet`
@@ -6,6 +6,7 @@
 - `msiexec.exe /y` &rarr; `DllRegisterServer`
 - `msiexec.exe /z` &rarr; `DllUnregisterServer`
 - `odbcconf.exe /a` &rarr; `DllRegisterServer` (does not work with `powershell.exe`, use `cmd.exe` or `Win+R` instead)
+- `Register-CimProvider.exe -path` &rarr; `DllRegisterServer`
 - `regsvr32.exe /s` &rarr; `DllRegisterServer`
 - `regsvr32.exe /s /u` &rarr; `DllUnregisterServer`
 - `regsvr32.exe /s /n /i` &rarr; `DllInstall`

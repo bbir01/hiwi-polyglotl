@@ -1,4 +1,4 @@
-# PolygLOtL / Mode / HTA
+# PolygLOtL / HTA
 - prepending, appending and even splitting HTML Application (`.hta`)
 - works generally with all syncword-based audio formats (e.g. `.mp3` and `.ogg`)
 - audio players are designed to search for the first/next appearance of the syncword, therefore skipping any prepended data

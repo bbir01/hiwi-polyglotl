@@ -24,9 +24,11 @@ class PolyLOtL(enum.Enum):
     msiexec = "msiexec"
     odbcconf = "odbcconf"
     regasm = "regasm"
+    registercimprovider = "registercimprovider"
     regsvcs = "regsvcs"
     regsvr32 = "regsvr32"
     rundll32 = "rundll32"
+    schtasks = "schtasks"
     shell32 = "shell32"
     wt = "wt"
 

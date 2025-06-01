@@ -1,4 +1,4 @@
-# PolygLOtL / Mode / DLL (.NET)
+# PolygLOtL / DLL (.NET)
 - prepending of Dynamic Link Library (DLL) written with .NET (e.g. C# or Visual Basic)
 - `InstallUtil.exe <dll>` &rarr; `InstallUtil.cs/Install`
 - `InstallUtil.exe /U <dll>` &rarr; `InstallUtil.cs/Uninstall`

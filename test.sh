@@ -20,8 +20,10 @@ SAMPLE="Sine30s.VBR.mp3"
 ./polyglotl.sh "io/$SAMPLE" msiexec
 ./polyglotl.sh "io/$SAMPLE" odbcconf
 ./polyglotl.sh "io/$SAMPLE" regasm
+./polyglotl.sh "io/$SAMPLE" registercimprovider
 ./polyglotl.sh "io/$SAMPLE" regsvcs
 ./polyglotl.sh "io/$SAMPLE" regsvr32
 ./polyglotl.sh "io/$SAMPLE" rundll32
+./polyglotl.sh "io/$SAMPLE" schtasks
 ./polyglotl.sh "io/$SAMPLE" shell32
 ./polyglotl.sh "io/$SAMPLE" wt
