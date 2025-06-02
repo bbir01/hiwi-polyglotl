@@ -46,7 +46,6 @@
     - N_A_ADMIN: administrator privileges required
     - N_A_ENV_VARS: specific environment variables or values required
     - N_A_GUI_INTERACTION: (too many) GUI interaction required
-    - N_A_INF_SCROBJ_DLL: a `.inf`-file is used to launch a scriptlet `.sct`-file using `scrobj.dll` (multi file setup required)
     - N_A_MULTIPLE_STEPS: execution requires multiple/too many steps/advanced setup
     - N_A_PLAY_AUDIO: execution will start playback of the polyglot `.mp3`-file instead of executing the datastream
     - N_A_REGISTRY: execution requires a specific registry key setup
@@ -59,7 +58,7 @@
 | `Atbroker.exe` | [N_A_REGISTRY] | [[Bin.Atbroker](https://lolbas-project.github.io/lolbas/Binaries/Atbroker/)] |
 | `Bitsadmin.exe` | [N_A_WIN11] | [[Bin.Bitsadmin](https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/)] |
 | `CertOC.exe ` | [N_A_WINSVR] | [[Bin.Certoc](https://lolbas-project.github.io/lolbas/Binaries/Certoc/)] |
-| `Cmstp.exe ` | [N_A_INF_SCROBJ_DLL] | [[Bin.Cmstp](https://lolbas-project.github.io/lolbas/Binaries/Cmstp/)] |
+| `Cmstp.exe ` | [N_A_ADDITIONAL_FILES_sct] | [[Bin.Cmstp](https://lolbas-project.github.io/lolbas/Binaries/Cmstp/)] |
 | `CustomShellHost.exe` | [N_A_SPECIFIC_PATH] | [[Bin.CustomShellHost](https://lolbas-project.github.io/lolbas/Binaries/CustomShellHost/)] |
 | `Diantz.exe` | [N_A_WINSVR] | [[Bin.Diantz](https://lolbas-project.github.io/lolbas/Binaries/Diantz/)] |
 | `Diskshadow.exe` | [N_A_WINSVR] | [[Bin.Diskshadow](https://lolbas-project.github.io/lolbas/Binaries/Diskshadow/)] |
@@ -73,7 +72,7 @@
 | `Ie4uinit.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Ie4uinit](https://lolbas-project.github.io/lolbas/Binaries/Ie4uinit/)] |
 | `iediagcmd.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Iediagcmd](https://lolbas-project.github.io/lolbas/Binaries/Iediagcmd/)] |
 | `Ieexec.exe` | [N_A_WIN11] | [[Bin.Ieexec](https://lolbas-project.github.io/lolbas/Binaries/Ieexec/)] |
-| `Infdefaultinstall.exe` | [N_A_INF_SCROBJ_DLL] | [[Bin.Infdefaultinstall](https://lolbas-project.github.io/lolbas/Binaries/Infdefaultinstall/)] |
+| `Infdefaultinstall.exe` | [N_A_ADDITIONAL_FILES_sct] | [[Bin.Infdefaultinstall](https://lolbas-project.github.io/lolbas/Binaries/Infdefaultinstall/)] |
 | `Makecab.exe` | [N_A_ADDITIONAL_FILES] | [[Bin.Makecab](https://lolbas-project.github.io/lolbas/Binaries/Makecab/)] |
 | `Microsoft.Workflow.Compiler.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Microsoft.Workflow.Compiler](https://lolbas-project.github.io/lolbas/Binaries/Microsoft.Workflow.Compiler/)] |
 | `Msconfig.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Msconfig](https://lolbas-project.github.io/lolbas/Binaries/Msconfig/)] |
@@ -110,14 +109,14 @@
 | `Wuauclt.exe` | [N_A_WIN11] | [[Bin.Wuauclt](https://lolbas-project.github.io/lolbas/Binaries/Wuauclt/)] |
 | `Xwizard.exe` | [N_A_REGISTRY] | [[Bin.Xwizard](https://lolbas-project.github.io/lolbas/Binaries/Xwizard/)] |
 | `Desk.cpl` | [N_A_SPECIFIC_PATH] | [[Lib.Desk](https://lolbas-project.github.io/lolbas/Libraries/Desk/)] |
-| `Ieadvpack.dll` | [N_A_INF_SCROBJ_DLL] | [[Lib.Ieadvpack](https://lolbas-project.github.io/lolbas/Libraries/Ieadvpack/)] |
+| `Ieadvpack.dll` | [N_A_ADDITIONAL_FILES_sct] | [[Lib.Ieadvpack](https://lolbas-project.github.io/lolbas/Libraries/Ieadvpack/)] |
 | `Ieframe.dll` | [N_A_ADDITIONAL_FILES] | [[Lib.Ieframe](https://lolbas-project.github.io/lolbas/Libraries/Ieframe/)] |
 | `Mshtml.dll` | ActiveX unsupported | [[Lib.Mshtml](https://lolbas-project.github.io/lolbas/Libraries/Mshtml/)] |
 | `Pcwutl.dll` | [N_A_PLAY_AUDIO] | [[Lib.Pcwutl](https://lolbas-project.github.io/lolbas/Libraries/Pcwutl/)] |
-| `Scrobj.dll` | [N_A_INF_SCROBJ_DLL] | [[details](./docs/XXX_scrobj.dll.md)] |
-| `Setupapi.dll` | [N_A_INF_SCROBJ_DLL] | [[Lib.Setupapi](https://lolbas-project.github.io/lolbas/Libraries/Setupapi/)] |
+| `Scrobj.dll` | [N_A_ADDITIONAL_FILES_sct] | [[details](./docs/XXX_scrobj.dll.md)] |
+| `Setupapi.dll` | [N_A_ADDITIONAL_FILES_sct] | [[Lib.Setupapi](https://lolbas-project.github.io/lolbas/Libraries/Setupapi/)] |
 | `Shdocvw.dll` | [N_A_ADDITIONAL_FILES] | [[Lib.Shdocvw](https://lolbas-project.github.io/lolbas/Libraries/Shdocvw/)] |
-| `Syssetup.dll` | [N_A_INF_SCROBJ_DLL] | [[Lib.Syssetup](https://lolbas-project.github.io/lolbas/Libraries/Syssetup/)] |
+| `Syssetup.dll` | [N_A_ADDITIONAL_FILES_sct] | [[Lib.Syssetup](https://lolbas-project.github.io/lolbas/Libraries/Syssetup/)] |
 | `Url.dll` | [N_A_PLAY_AUDIO] | [[Lib.Url](https://lolbas-project.github.io/lolbas/Libraries/Url/)] |
 | `Zipfldr.dll` | [N_A_PLAY_AUDIO] | [[Lib.Zipfldr](https://lolbas-project.github.io/lolbas/Libraries/Zipfldr/)] |
 
