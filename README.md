@@ -44,9 +44,7 @@
 - practical problems when using polyglot files for LOL executions:
     - N_A_ADDITIONAL_FILES: execution requires a multiple files
     - N_A_ADMIN: administrator privileges required
-    - N_A_ENV_VARS: specific environment variables or values required
     - N_A_GUI_INTERACTION: (too many) GUI interaction required
-    - N_A_MULTIPLE_STEPS: execution requires multiple/too many steps/advanced setup
     - N_A_PLAY_AUDIO: execution will start playback of the polyglot `.mp3`-file instead of executing the datastream
     - N_A_REGISTRY: execution requires a specific registry key setup
     - N_A_SPECIFIC_PATH: execution requires a specific file to be placed in a specific location and/or with a specific name
@@ -66,7 +64,7 @@
 | `Explorer.exe` | [N_A_PLAY_AUDIO] | [[Bin.Explorer](https://lolbas-project.github.io/lolbas/Binaries/Explorer/)] |
 | `Extexport.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Extexport](https://lolbas-project.github.io/lolbas/Binaries/Extexport/)] |
 | `Fsutil.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Fsutil](https://lolbas-project.github.io/lolbas/Binaries/Fsutil/)] |
-| `Ftp.exe` | [N_A_MULTIPLE_STEPS] | [[Bin.Ftp](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)] |
+| `Ftp.exe` | execution requires multiple/too many steps/advanced setup | [[Bin.Ftp](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)] |
 | `Gpscript.exe` | [N_A_REGISTRY] | [[Bin.Gpscript](https://lolbas-project.github.io/lolbas/Binaries/Gpscript/)] |
 | `Hh.exe` | [N_A_GUI_INTERACTION] | [[Bin.Hh](https://lolbas-project.github.io/lolbas/Binaries/Hh/)] [[T1218.001](https://attack.mitre.org/techniques/T1218/001/)] [[details](./docs/XXX_hh.exe.md)] |
 | `Ie4uinit.exe` | [N_A_SPECIFIC_PATH] | [[Bin.Ie4uinit](https://lolbas-project.github.io/lolbas/Binaries/Ie4uinit/)] |
@@ -87,7 +85,7 @@
 | `Presentationhost.exe ` | [N_A_WIN11] | [[Bin.Presentationhost](https://lolbas-project.github.io/lolbas/Binaries/Presentationhost/)] |
 | `Provlaunch.exe` | [N_A_REGISTRY] | [[Bin.Provlaunch](https://lolbas-project.github.io/lolbas/Binaries/Provlaunch/)] |
 | `Rasautou.exe` | [N_A_WIN11] | [[Bin.Rasautou](https://lolbas-project.github.io/lolbas/Binaries/Rasautou/)] |
-| `Runexehelper.exe` | [N_A_ENV_VARS] | [[Bin.Runexehelper](https://lolbas-project.github.io/lolbas/Binaries/Runexehelper/)] |
+| `Runexehelper.exe` | specific environment variables/values required | [[Bin.Runexehelper](https://lolbas-project.github.io/lolbas/Binaries/Runexehelper/)] |
 | `Runonce.exe` | [N_A_REGISTRY] | [[Bin.Runonce](https://lolbas-project.github.io/lolbas/Binaries/Runonce/)] |
 | `Runscripthelper.exe` | [N_A_WIN11] | [[Bin.Runscripthelper](https://lolbas-project.github.io/lolbas/Binaries/Runscripthelper/)] |
 | `Scriptrunner.exe` | [N_A_PLAY_AUDIO] | [[Bin.Scriptrunner](https://lolbas-project.github.io/lolbas/Binaries/Scriptrunner/)] |
