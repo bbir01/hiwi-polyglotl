@@ -1,5 +1,6 @@
 # PolygLOtL / DLL (.NET)
 - prepending of Dynamic Link Library (DLL) written with .NET (e.g. C# or Visual Basic)
+- source code project [[here](./vs2022/dotnet_dll/)]
 - `InstallUtil.exe <dll>` &rarr; `InstallUtil.cs/Install`
 - `InstallUtil.exe /U <dll>` &rarr; `InstallUtil.cs/Uninstall`
 - `RegAsm.exe /U <dll>` &rarr; `RegAsm.cs/UnregisterClass`
