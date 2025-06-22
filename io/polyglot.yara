@@ -32,12 +32,12 @@ rule is_exe {
 
 rule is_dll_cpp {
     condition:
-        is_dll and pe.checksum == 0 and pe.number_of_exports > 0
+        is_dll and pe.checksum == 0 and pe.number_of_exports > 0 and pe.data_directories[14].size == 0
 }
 
 rule is_dll_dotnet {
     condition:
-        is_dll and pe.checksum > 0 and pe.number_of_exports == 0
+        is_dll and pe.checksum > 0 and pe.number_of_exports == 0 and pe.data_directories[14].size > 0
 }
 
 // fires whenever cpp dll contains suspicious exports
