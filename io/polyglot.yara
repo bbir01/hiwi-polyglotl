@@ -29,6 +29,12 @@ rule is_hta {
     condition:
         #htaheader > 0
 }
+rule is_script {
+    strings:
+        $jstag = { 3C 73 63 72 69 70 74 [-] 3C 2F 73 63 72 69 70 74 3E }
+    condition:
+        #jstag > 0
+}
 
 // common covert formats
 rule is_mp3 {
@@ -89,7 +95,7 @@ rule is_dll_dotnet_sus {
 
 rule is_polyglot : main {
     condition: // (execution) and (covert format)
-        (is_exe or is_hta or is_dll_cpp_sus or is_dll_dotnet_sus) and (is_mp3 or is_ogg or is_svg or is_wav)
+        (is_exe or is_hta or is_script or is_dll_cpp_sus or is_dll_dotnet_sus) and (is_mp3 or is_ogg or is_svg or is_wav or is_flac)
 }
 
 // https://gitlab.gnome.org/GNOME/gimp/-/issues/12790
